@@ -1,4 +1,7 @@
+using Uniaraxa.Domain.Interfaces;
 using Uniaraxa.Infra.Context;
+using Uniaraxa.Infra.Repositories;
+using Uniaraxa.Service.Services;
 using Microsoft.Data.Sqlite;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,7 +23,8 @@ using (var connection = context.CreateConnection())
 builder.Services.AddSingleton(context);
 builder.Services.AddSingleton<DatabaseInitializer>();
 
-// ALUNO: registrar interfaces e implementações de repositórios e serviços aqui.
+builder.Services.AddScoped<IJogoRepository, JogoRepository>();
+builder.Services.AddScoped<IJogoService, JogoService>();
 
 var app = builder.Build();
 app.Services.GetRequiredService<DatabaseInitializer>().Initialize();
