@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "API de Jogos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080"
+    }
+  ],
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "Cadastrar Gran Turismo 7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Gran Turismo 7\",\n  \"genero\": \"Corrida\",\n  \"anoLancamento\": 2022,\n  \"desenvolvedora\": \"Polyphony Digital\",\n  \"preco\": 249.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Cadastrar Minecraft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Minecraft\",\n  \"genero\": \"Aventura\",\n  \"anoLancamento\": 2011,\n  \"desenvolvedora\": \"Mojang\",\n  \"preco\": 99.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Cadastrar God of War Ragnarök",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"God of War Ragnarök\",\n  \"genero\": \"Ação\",\n  \"anoLancamento\": 2022,\n  \"desenvolvedora\": \"Santa Monica Studio\",\n  \"preco\": 299.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Cadastrar Rocket League (inativo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Rocket League\",\n  \"genero\": \"Esporte\",\n  \"anoLancamento\": 2015,\n  \"desenvolvedora\": \"Psyonix\",\n  \"preco\": 0,\n  \"ativo\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos"
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/1"
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos/2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Minecraft\",\n  \"genero\": \"Aventura\",\n  \"anoLancamento\": 2011,\n  \"desenvolvedora\": \"Mojang Studios\",\n  \"preco\": 89.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultas",
+      "item": [
+        {
+          "name": "Por gênero",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/genero/Corrida"
+          }
+        },
+        {
+          "name": "Ativos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/ativos"
+          }
+        },
+        {
+          "name": "Faixa de preço",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/preco?minimo=50&maximo=300"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Erros",
+      "item": [
+        {
+          "name": "Título duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"minecraft\",\n  \"genero\": \"Aventura\",\n  \"anoLancamento\": 2011,\n  \"desenvolvedora\": \"Mojang\",\n  \"preco\": 99.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Título vazio (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"genero\": \"Aventura\",\n  \"anoLancamento\": 2011,\n  \"desenvolvedora\": \"Mojang\",\n  \"preco\": 99.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar com título de outro jogo (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/jogos/2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Gran Turismo 7\",\n  \"genero\": \"Aventura\",\n  \"anoLancamento\": 2011,\n  \"desenvolvedora\": \"Mojang\",\n  \"preco\": 99.9,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "ID inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/999"
+          }
+        },
+        {
+          "name": "Faixa de preço invertida (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jogos/preco?minimo=300&maximo=50"
+          }
+        }
+      ]
+    }
+  ]
+}
